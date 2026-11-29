@@ -1,9 +1,7 @@
 <?php 
-  #dimatikan pada P11
-  #session_start();
-  require_once("fungsi.php"); #Penggunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulang kali.
-  #P11
-  require_once("koneksi.php");
+  session_start(); # P12
+  require_once("fungsi.php"); 
+  require_once("koneksi.php"); # P11
 
   // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
   $sql = "SELECT * FROM tbl_kontak_2622500038";
@@ -58,7 +56,6 @@
     default: 
       $fokusProgramStudi = "Belum ditentukan"; 
   }
-  session_start(); 
   
   // P7: penggunaan POST
   $nama = trim((string) ($_POST['nama'] ?? ''));
