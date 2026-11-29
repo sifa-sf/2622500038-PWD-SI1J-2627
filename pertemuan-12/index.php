@@ -46,6 +46,26 @@
   ? trim($_POST["pesan"])
   : "";
 
+  // Mengambil data checkbox.
+  $minatInput = $_POST["minat"] ?? [];
+  $minatValid = [];
+  if (is_array($minatInput)) {
+  foreach ($minatInput as $pilihan) {
+  if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
+  $minatValid[] = $pilihan;
+  }
+  }
+  }
+  // Validasi topik yang diminati.
+  if (count($minatValid) === 0) {
+  $errors[] = "Pilih minimal satu topik yang diminati.";
+  }
+
+  // Menggabungkan pilihan minat menjadi satu teks.
+  $minat = implode(", ", $minatValid);
+
+
+
   // Validasi nama.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
   $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
