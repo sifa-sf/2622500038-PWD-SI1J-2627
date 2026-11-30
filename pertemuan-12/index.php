@@ -111,7 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $minat = implode(", ", $minatValid);
 
     // Menyiapkan kueri INSERT.
-   $sqlInsert = "INSERT INTO tbl_kontak_2622500038
+$sqlInsert = "INSERT INTO tbl_kontak_2622500038
               (nama, email, semester, tanggal, `jenis pesan`, minat, prodi, pesan)
               VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -134,7 +134,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       // Menjalankan kueri INSERT.
       if (mysqli_stmt_execute($stmt)) {
-        $_SESSION["status_validasi"] = "Data berhasil disimpan ke database.";
+        $_SESSION["status_validasi"] = 
+          "Data berhasil disimpan ke database.";
         unset($_SESSION["form_errors"]);
         unset($_SESSION["old_input"]);
       } else {
@@ -150,7 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
 
-  // PRG: arahkan kembali ke halaman GET.
+  // Mengarahkan kembali ke halaman GET.
   header("Location: index.php#contact");
   exit;
 }
@@ -314,6 +315,7 @@ switch ($programStudi) {
       <?= bersihkan($statusValidasi); ?>
     </p>
   <?php endif; ?> 
+  
   <p>Kunjungi
     <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
   </p> 
