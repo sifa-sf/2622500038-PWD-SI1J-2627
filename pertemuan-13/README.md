@@ -30,3 +30,18 @@ ditampilkan.]
 **Status pemeriksaan:** [Berhasil/Belum berhasil]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: db_pwd_nim
+- Nama tabel: tbl_kontak_nim
+- Atribut primary key: id
+- Tipe data id: INT
+- AUTO_INCREMENT: Ya
+- Jumlah record saat pemeriksaan: [isi jumlah aktual]
+- Record yang tersedia untuk pengujian: [isi ID aktual]
+Hasil pemeriksaan:
+- Basis data tersedia: Ya/Tidak
+- Tabel kontak tersedia: Ya/Tidak
+- Primary key dan AUTO_INCREMENT sesuai: Ya/Tidak
+- Record kontak tersedia: Ya/Tidak
+Catatan: [Tuliskan kendala jika ditemukan.]
