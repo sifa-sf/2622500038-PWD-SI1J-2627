@@ -395,7 +395,7 @@ switch ($programStudi) {
              id="nama"
              name="nama"
              placeholder="Masukkan Nama Lengkap"
-             value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
              minlength="3"
              maxlength="50"
              required
@@ -409,7 +409,7 @@ switch ($programStudi) {
              id="email"
              name="email"
              placeholder="nama@email.com"
-             value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
              required>
     </div>
 
@@ -420,7 +420,7 @@ switch ($programStudi) {
              id="semester"
              name="semester"
              placeholder="Masukkan Semester"
-             value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
              min="1"
              max="14"
              required>
@@ -432,7 +432,7 @@ switch ($programStudi) {
              type="date"
              id="tanggal"
              name="tanggal"
-             value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
              required>
     </div>
 
@@ -473,7 +473,7 @@ switch ($programStudi) {
                 name="pesan"
                 maxlength="300"
                 placeholder="Tulis Pesan Anda"
-                required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+                required><?= bersihkan($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
     </div>
 
     <button type="submit">Kirim</button>

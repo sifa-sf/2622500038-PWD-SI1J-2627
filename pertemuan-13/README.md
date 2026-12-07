@@ -190,3 +190,24 @@ Hasil larik: `["HTML", "CSS"]`
 **Status pemeriksaan:** [Sesuai/Belum sesuai]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: [Sesuai/Belum sesuai]
+- Input email: [Sesuai/Belum sesuai]
+- Input semester: [Sesuai/Belum sesuai]
+- Input tanggal: [Sesuai/Belum sesuai]
+- Textarea pesan: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap penggunaan `$nilaiForm` dan `bersihkan()` pada kelima
+elemen.]
+**Status pemeriksaan:** [Sesuai/Belum sesuai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
