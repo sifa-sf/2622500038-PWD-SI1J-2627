@@ -113,3 +113,58 @@ ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.]
 **Status pengujian:** [Berhasil/Belum berhasil]
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+### 1. Kueri SELECT
+Kueri yang digunakan untuk mengambil satu record berdasarkan primary key:
+```sql
+SELECT * FROM tbl_kontak_nim WHERE id = ?
+```
+### 2. Penggunaan MySQLi Prepared Statement
+- `mysqli_prepare()`: menyiapkan statement SELECT.
+- `mysqli_stmt_bind_param()`: mengikat parameter ID menggunakan tipe `i` (integer).
+- `mysqli_stmt_execute()`: menjalankan statement.
+- `mysqli_stmt_get_result()`: mengambil hasil kueri.
+- `mysqli_fetch_assoc()`: mengambil satu record dalam bentuk larik asosiatif.
+- `mysqli_free_result()`: melepaskan hasil kueri.
+- `mysqli_stmt_close()`: menutup statement.
+### 3. Penanganan Kondisi
+| Kondisi | Pesan aplikasi |
+| ------------------------- | ---------------------------------------- |
+| Persiapan statement gagal | Kueri pengambilan data gagal disiapkan. |
+| Eksekusi kueri gagal | Kueri pengambilan data gagal dijalankan. |
+| Hasil kueri gagal dibaca | Hasil pengambilan data gagal dibaca. |
+| Record tidak ditemukan | Data dengan ID tersebut tidak ditemukan. |
+| Record ditemukan | Data berhasil ditemukan. |
+### 4. Hasil Pengujian
+| ID yang Diuji | Kondisi Record | Pesan Aktual | Hasil |
+| ------------- | --------------------- | ---------------------------- | --------------------- |
+| 9 | Record tersedia | [Tuliskan pesan yang tampil] | [Sesuai/Tidak sesuai] |
+| 122 | Record tidak tersedia | [Tuliskan pesan yang tampil] | [Sesuai/Tidak sesuai] |
+### 5. Catatan Hasil Pengujian
+[Tuliskan hasil pemeriksaan aktual. Jelaskan apakah aplikasi berhasil mengambil record berdasarkan
+ID dan menampilkan pesan yang sesuai ketika record tidak ditemukan.]
+**Status pengujian:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+$_SESSION["old_input"] ?? []; tetap tersedia. Catat hasil pemeriksaan aktual pada pertemuan - 13 \ README.md.
+## G.1 Penentuan Sumber Nilai Formulir
+**Variabel yang digunakan:**
+| Variabel | Fungsi |
+| ------------------ | ---------------------------------------------------------- |
+| `$modeEdit` | Menentukan apakah URL memuat parameter `id` |
+| `$recordDitemukan` | Menentukan apakah record berhasil diperoleh melalui SELECT |
+| `$nilaiForm` | Menentukan sumber nilai awal formulir |
+| `$oldInput` | Mempertahankan masukan sebelumnya pada formulir tambah |
+**Hasil pemeriksaan kode:**
+- Kode pengambilan `$oldInput` dari session: [Tetap tersedia/Tidak tersedia]
+- Deklarasi `$modeEdit`: [Sesuai/Tidak sesuai]
+- Deklarasi `$recordDitemukan`: [Sesuai/Tidak sesuai]
+- Penentuan `$nilaiForm`: [Sesuai/Tidak sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual dan pastikan sumber nilai formulir telah dibedakan antara data
+record hasil SELECT dan old input.]
+**Status pemeriksaan:** [Sesuai/Belum sesuai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
