@@ -26,16 +26,51 @@ $dataEdit = null;
 if (isset($_GET["id"])) {
   // Memastikan parameter ID berupa teks.
   $idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
   // Memvalidasi ID sebagai bilangan bulat positif.
   $idValid = filter_var(
-  $idInput,
-  FILTER_VALIDATE_INT,
-  ["options" => ["min_range" => 1]]
+    $idInput,
+    FILTER_VALIDATE_INT,
+    ["options" => ["min_range" => 1]]
   );
+
   if ($idValid === false) {
-  $pesanEdit = "ID data tidak valid.";
+    $pesanEdit = "ID data tidak valid.";
   } else {
-  // Proses pengambilan satu record berdasarkan ID.
+    // P13: Mengambil satu record berdasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500038 WHERE id = ?";
+    $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
+
+    if (!$stmtEdit) {
+      $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
+    } else {
+      // Mengikat parameter ID.
+      mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
+
+      if (!mysqli_stmt_execute($stmtEdit)) {
+        $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+      } else {
+        $hasilEdit = mysqli_stmt_get_result($stmtEdit);
+
+        if ($hasilEdit === false) {
+          $pesanEdit = "Hasil pengambilan data gagal dibaca.";
+        } else {
+          // Mengambil dan memeriksa record.
+          $dataEdit = mysqli_fetch_assoc($hasilEdit);
+
+          if ($dataEdit === null) {
+            $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+          } else {
+            $pesanEdit = "Data berhasil ditemukan.";
+          }
+
+          mysqli_free_result($hasilEdit);
+        }
+      }
+
+      // Menutup statement setelah seluruh pemeriksaan selesai.
+      mysqli_stmt_close($stmtEdit);
+    }
   }
 }
 
@@ -167,6 +202,7 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500038
       mysqli_stmt_close($stmt);
     } else {
       $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
+      $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
   }
