@@ -5,13 +5,13 @@
 **Lokasi direktori proyek:**
 `C: \ laragon \ www\ pwd\ 0344300002 - PWD- TI1A - 2627O \ pertemuan - 13 \ `
 **Hasil pemeriksaan struktur direktori:**
-- `index.php`: [Sesuai/Tidak sesuai]
-- `fungsi.php`: [Tersedia/Tidak tersedia]
-- `koneksi.php`: [Tersedia/Tidak tersedia]
-- `script.js`: [Tersedia/Tidak tersedia]
-- `style.css`: [Tersedia/Tidak tersedia]
-- `README.md`: [Tersedia/Tidak tersedia]
-- `db_pwd_nim.sql`: [Tersedia/Tidak tersedia]
+- `index.php`: [Sesuai]
+- `fungsi.php`: [Tersedia]
+- `koneksi.php`: [Tersedia]
+- `script.js`: [Tersedia]
+- `style.css`: [Tersedia]
+- `README.md`: [Tersedia]
+- `db_pwd_nim.sql`: [Tersedia]
 - Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia/Tidak tersedia]
 **Hasil pemeriksaan layanan:**
 - Apache: [Berjalan/Tidak berjalan]

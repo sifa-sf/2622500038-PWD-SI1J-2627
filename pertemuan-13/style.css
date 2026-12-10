@@ -246,3 +246,125 @@ main {
 }
 
 }
+
+/* ==========================================================
+   P13 Bagian H dan I - tambahan style.css
+   Tempel di bagian paling bawah style.css (setelah media query).
+   ========================================================== */
+
+/* I.5: tautan Edit menuju #contact tidak tertutup di bagian atas */
+#contact {
+  scroll-margin-top: 16px;
+}
+
+/* I.1 dan I.2: judul dan tampilan formulir tambah / edit */
+.judul-form {
+  margin: 16px 0 8px;
+  padding: 8px 12px;
+  color: #ffffff;
+  border-left: 6px solid transparent;
+}
+
+.judul-tambah {
+  background-color: #003366;
+  border-left-color: #0f766e;
+}
+
+.judul-edit {
+  background-color: #92400e;
+  border-left-color: #fcd34d;
+}
+
+.form-tambah,
+.form-edit {
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-left-width: 6px;
+}
+
+.form-tambah {
+  background-color: #ffffff;
+  border-left-color: #003366;
+}
+
+.form-edit {
+  background-color: #fffbeb;
+  border-left-color: #b45309;
+}
+
+.form-edit .input-form {
+  background-color: #fff7ed;
+}
+
+.form-edit p {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  color: #78350f;
+  background-color: #fef3c7;
+  border: 1px solid #fcd34d;
+}
+
+/* H.3: pesan hasil pencarian record */
+.info-edit {
+  padding: 10px 14px;
+  color: #075985;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+}
+
+/* I.3: data kontak dalam bentuk kartu */
+.daftar-kartu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.kartu-kontak {
+  padding: 14px 16px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #003366;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.kartu-kontak p {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+/* Kartu yang sedang diedit diberi penanda */
+.kartu-aktif {
+  background-color: #fffbeb;
+  border-top-color: #b45309;
+  outline: 2px solid #fcd34d;
+}
+
+.tombol-edit {
+  display: inline-block;
+  padding: 6px 12px;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  background-color: #003366;
+  border-radius: 4px;
+}
+
+.tombol-edit:hover,
+.tombol-edit:focus {
+  background-color: #1f4e78;
+}
+
+/* I.4: tata letak kartu untuk berbagai ukuran layar */
+@media (min-width: 768px) {
+  .daftar-kartu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .daftar-kartu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

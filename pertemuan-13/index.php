@@ -234,6 +234,12 @@ $minatForm = $recordDitemukan
 ? array_map("trim", explode(",", $dataEdit["minat"]))
 : ($oldInput["minat"] ?? []);
 
+// H.1: Membedakan mode edit dan status record ditemukan.
+// $modeEdit        : URL memuat parameter id.
+// $recordDitemukan : record berhasil diambil dari database.
+// H.2: Formulir ditampilkan pada mode tambah, atau mode edit dengan record ditemukan
+$tampilkanForm = !$modeEdit || $recordDitemukan;
+
 // P6: PHP dasar dan pemrograman sisi peladen
 $nim = "2622500038";
 $namaMahasiswa = "Sifa Sukma Fira";
