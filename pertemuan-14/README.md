@@ -116,3 +116,14 @@ pengembangan P14.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan struktur formulir pada mode tambah dan edit.]
 **Status pemeriksaan:** [Selesai/Belum selesai]
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: [Sudah dihapus/Belum dihapus]
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode setelah atribut pencegah pengiriman dihapus.]
+**Status:** [Selesai/Belum selesai]
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.

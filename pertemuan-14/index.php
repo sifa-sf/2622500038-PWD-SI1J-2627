@@ -395,8 +395,7 @@ switch ($programStudi) {
   </p> 
    <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
     <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-    action="index.php" method="post" novalidate
-    <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
+    action="index.php" method="post" novalidate>
 
     <div class="form-group">
       <label for="nama">Nama Lengkap</label><br>
