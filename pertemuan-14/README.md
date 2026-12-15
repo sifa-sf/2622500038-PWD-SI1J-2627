@@ -25,3 +25,45 @@ P14.
 - Fokus pengembangan: Validasi dan penyimpanan perubahan data.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P13
+- Direktori sumber: `pertemuan - 13/`
+- Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan]
+- Tampilan profil dan navigasi: [Berfungsi/Tidak berfungsi]
+- Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Formulir edit: [Data record berhasil ditampilkan/Tidak berhasil ditampilkan]
+- Fitur CREATE: [Berhasil/Tidak berhasil]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
+formulir tambah.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C: \ laragon \ www\ pwd\ [direktori - proyek] \ pertemuan - 14 \ `
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: [Tersedia/Tidak tersedia]
+- `fungsi.php`: [Tersedia/Tidak tersedia]
+- `koneksi.php`: [Tersedia/Tidak tersedia]
+- `script.js`: [Tersedia /Tidak tersedia]
+- `style.css`: [Tersedia/Tidak tersedia]
+- `README.md`: [Tersedia/Tidak tersedia]
+- `database p13.sql`: [Tersedia/Tidak tersedia]
+- Direktori `img/` dan berkas `foto - profil.jpg`: [Tersedia/Tidak tersedia]
+**Hasil pemeriksaan layanan:**
+- Apache: [Berjalan/Tidak berjalan]
+- MySQL: [Berjalan/Tidak berjalan]
+**Alamat aplikasi P14:**
+`http://localhost/pwd/[direktori - proyek]/pertemuan - 14/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: [Dapat diakses/Tidak dapat diakses]
+- Tampilan profil dan navigasi: [Sesuai/Tidak sesuai]
+- Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi.]
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
