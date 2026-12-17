@@ -492,15 +492,14 @@ switch ($programStudi) {
                 required><?= bersihkan($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
     </div>
 
-    <?php if ($modeEdit): ?>
-      <p>
-        Formulir edit sedang dalam tahap penyajian data.
-        Penyimpanan perubahan akan diterapkan pada P14.
-      </p>
-    <?php else: ?>
-    <button type="submit">Kirim</button>
-    <button type="reset">Batal</button>
+    <?php if ($modeEdit && $recordDitemukan): ?>
+      <button type="submit">Simpan Perubahan</button>
+      <a href="index.php#contact">Batal</a>
+    <?php elseif (!$modeEdit): ?>
+      <button type="submit">Kirim</button>
+      <button type="reset">Batal</button>
     <?php endif; ?>
+
 
     <p id="formFeedback" class="form-feedback" data-form-feedback aria-live="polite"></p>
   </form>
