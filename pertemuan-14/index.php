@@ -16,9 +16,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
   $dataKontak[] = $baris;
 }
 
-// P12: Mengambil dan memvalidasi data formulir.
-$errors = [];
-
 // P13: Menerima dan memvalidasi ID record melalui GET.
 $pesanEdit = "";
 $dataEdit = null;
@@ -74,6 +71,7 @@ if (isset($_GET["id"])) {
   }
 }
 
+// P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // P14
@@ -92,6 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($aksiForm === "update") {
   $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
   $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+
   if ($idUpdate === false) {
   $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
   $_SESSION["old_input"] = [];
@@ -101,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   }
   }
 
-  // Mengambil data teks dari formulir.
+ // Mengambil data teks dari formulir tambah maupun edit
   $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
   $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
   $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
@@ -120,6 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
     }
   }
+    $minatValid = array_values(array_unique($minatValid));
 
   // Validasi nama.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
