@@ -158,10 +158,35 @@ pada tahap berikutnya.
 **Catatan kendala:**
 [Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
- E.1 Pemeriksaan Metode Permintaan
+## E.1 Pemeriksaan Metode Permintaan
 - Berkas: `index.php`
 - Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
 - Posisi pemeriksaan: Sebelum pemrosesan data formulir.
 **Hasil pemeriksaan aktual:**
 [Tuliskan hasil pemeriksaan kode.]
+**Status:** [Selesai/Belum selesai]
+
+## E.2 Pemeriksaan Aksi Formulir
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan penempatan kode dan kesesuaian nilai aksi dengan hidden input
+formulir.]
+**Status:** [Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## E.3 Validasi Primary Key
+- Berkas: `index.php`
+- Variabel masukan: `$idInput`
+- Variabel hasil validasi: `$idUpdate`
+- Sumber nilai: `$_POST["id"]`
+- Fungsi validasi: `FILTER_VALIDATE_INT`
+- Batas minimum: `1`
+- Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan kode dan posisi validasi primary key.]
 **Status:** [Selesai/Belum selesai]
