@@ -138,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak valid.";
   if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 
-  // Menyimpan input untuk ditampilkan kembali jika proses gagal.
+  // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
   $oldInput = [
     "nama" => $nama,
     "email" => $email,
