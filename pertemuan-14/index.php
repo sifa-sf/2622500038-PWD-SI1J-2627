@@ -185,10 +185,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
     }
 
-    // Proses UPDATE dikembangkan pada bagian G.
-  } else {
-    // Proses CREATE tetap dipertahankan
-  }
+    $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+  
 
 
   if (count($errors) > 0) {
