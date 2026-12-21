@@ -125,8 +125,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if (strlen($nama) < 3 || strlen($nama) > 50) $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
   if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Alamat email tidak valid.";
   $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
-  if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus
-  berupa angka 1 sampai 14.";
+  if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus berupa angka 1 sampai 14.";
   $tanggalValid = false;
   if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
     $bagianTanggal = explode("-", $tanggal);
@@ -135,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if (!$tanggalValid) $errors[] = "Tanggal kunjungan tidak valid.";
   if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) $errors[] = "Jenis pesan tidak valid.";
   if (count($minatValid) === 0) $errors[] = "Pilih minimal satu topik yang diminati.";
-  if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak valid.";
+  if (!in_array($prodi, ["BD", "SI", "TI"], true)) $errors[] = "Program studi tidak valid.";
   if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 
   // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
@@ -151,75 +150,78 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   ];
 
   if (count($errors) > 0) {
+    // F.5: Menyimpan pesan kesalahan dan input lama ke session.
     $_SESSION["form_errors"] = $errors;
     $_SESSION["old_input"] = $oldInput;
     unset($_SESSION["status_validasi"]);
   } elseif ($aksiForm === "update") {
-    // Memastikan primary key valid benar-benar menunjuk record yang ada.
-    $sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?";
+    // G.1: Memastikan primary key valid benar-benar menunjuk record yang ada.
+    $sqlCek = "SELECT id FROM tbl_kontak_2622500038 WHERE id = ?";
     $stmtCek = mysqli_prepare($koneksi, $sqlCek);
     $recordAda = false;
 
     if ($stmtCek) {
       mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
 
-    if (mysqli_stmt_execute($stmtCek)) {
-      $hasilCek = mysqli_stmt_get_result($stmtCek);
-      $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
-    
-      if ($hasilCek) mysqli_free_result($hasilCek);
-    }
-    mysqli_stmt_close($stmtCek);
+      if (mysqli_stmt_execute($stmtCek)) {
+        $hasilCek = mysqli_stmt_get_result($stmtCek);
+        $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+
+        if ($hasilCek) mysqli_free_result($hasilCek);
+      }
+
+      mysqli_stmt_close($stmtCek);
     }
 
+    // G.2: Record tidak ditemukan, atau siapkan kueri UPDATE.
     if (!$recordAda) {
       $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
       $_SESSION["old_input"] = $oldInput;
     } else {
       $minat = implode(", ", $minatValid);
+
+      $sqlUpdate = "UPDATE tbl_kontak_2622500038
+                    SET nama = ?, email = ?, semester = ?, tanggal = ?,
+                        `jenis pesan` = ?, minat = ?, prodi = ?, pesan = ?
+                    WHERE id = ?";
+
+      // G.3: Menyiapkan statement UPDATE.
+      $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+      if ($stmtUpdate) {
+        // G.4: Mengikat sembilan parameter (delapan atribut dan satu primary key).
+        mysqli_stmt_bind_param(
+          $stmtUpdate,
+          "ssisssssi",
+          $nama,
+          $email,
+          $semesterValid,
+          $tanggal,
+          $jenisPesan,
+          $minat,
+          $prodi,
+          $pesan,
+          $idUpdate
+        );
+
+        // G.5: Menjalankan kueri UPDATE.
+        if (mysqli_stmt_execute($stmtUpdate)) {
+          $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+          unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+        } else {
+          $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+          $_SESSION["old_input"] = $oldInput;
+        }
+
+        mysqli_stmt_close($stmtUpdate);
+      } else {
+        // G.6: Statement UPDATE gagal disiapkan.
+        $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+        $_SESSION["old_input"] = $oldInput;
+      }
     }
-
-    } else {
-      $minat = implode(", ", $minatValid);
-      $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
-    ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
-    }
-
-    $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
-
-  if ($stmtUpdate) {
-    mysqli_stmt_bind_param(
-    $stmtUpdate,
-    "ssisssssi",
-    $nama,
-    $email,
-    $semesterValid,
-    $tanggal,
-    $jenisPesan,
-    $minat,
-    $prodi,
-    $pesan,
-    $idUpdate
-    );
-  }
-
-  if (mysqli_stmt_execute($stmtUpdate)) {
-    $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
-    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
   } else {
-    $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
-    $_SESSION["old_input"] = $oldInput;
-  }
-    mysqli_stmt_close($stmtUpdate);
-  }
-
-
-
-  if (count($errors) > 0) {
-    $_SESSION["form_errors"] = $errors;
-    $_SESSION["old_input"] = $oldInput;
-    unset($_SESSION["status_validasi"]);
-  } else {
+    // Proses CREATE (INSERT) dari baseline tetap dipertahankan.
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
@@ -265,8 +267,13 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500038
     }
   }
 
-  // Mengarahkan kembali ke halaman GET.
-  header("Location: index.php#contact");
+  // H.2: PRG; pertahankan konteks edit jika proses UPDATE gagal.
+  $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+  $tujuan = $updateGagal
+    ? "index.php?id=" . $idUpdate . "#contact"
+    : "index.php#contact";
+
+  header("Location: " . $tujuan);
   exit;
 }
 
@@ -274,23 +281,31 @@ $sqlInsert = "INSERT INTO tbl_kontak_2622500038
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]); // I.2 (harus sebelum unset)
+$blokirForm = $_SESSION["blokir_form"] ?? false; // H.5
 
 // Hapus agar pesan hanya tampil satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+unset($_SESSION["blokir_form"]); // H.5
 
 // P13: Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// Menyamakan nama kunci kolom "jenis pesan" (berspasi) dengan nama input formulir.
+if ($recordDitemukan) {
+  $dataEdit["jenis_pesan"] = $dataEdit["jenis pesan"] ?? "";
+}
 
-// Mengubah data minat dari database menjadi larik.
-$minatForm = $recordDitemukan
-? array_map("trim", explode(",", $dataEdit["minat"]))
-: ($oldInput["minat"] ?? []);
+// I.3: Menentukan sumber nilai awal formulir (masukan terakhir diprioritaskan).
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+
+// I.3: Mengubah data minat dari database menjadi larik.
+$minatForm = ($recordDitemukan && !$hasOldInput)
+  ? array_map("trim", explode(",", $dataEdit["minat"]))
+  : ($oldInput["minat"] ?? []);
 
 // H.1: Membedakan mode edit dan status record ditemukan.
 // $modeEdit        : URL memuat parameter id.
@@ -451,7 +466,8 @@ switch ($programStudi) {
   <p>Kunjungi
     <a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
   </p> 
-   <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+  <?php if (!$blokirForm): ?>
+  <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
     <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
     action="index.php" method="post" novalidate>
 
@@ -469,7 +485,7 @@ switch ($programStudi) {
              id="nama"
              name="nama"
              placeholder="Masukkan Nama Lengkap"
-             value="<?= bersihkan($nilaiForm["nama"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>"
              minlength="3"
              maxlength="50"
              required
@@ -483,7 +499,7 @@ switch ($programStudi) {
              id="email"
              name="email"
              placeholder="nama@email.com"
-             value="<?= bersihkan($nilaiForm["email"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["email"] ?? "") ?>"
              required>
     </div>
 
@@ -494,7 +510,7 @@ switch ($programStudi) {
              id="semester"
              name="semester"
              placeholder="Masukkan Semester"
-             value="<?= bersihkan($nilaiForm["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>"
              min="1"
              max="14"
              required>
@@ -506,7 +522,7 @@ switch ($programStudi) {
              type="date"
              id="tanggal"
              name="tanggal"
-             value="<?= bersihkan($nilaiForm["tanggal"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+             value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>"
              required>
     </div>
 
@@ -547,7 +563,7 @@ switch ($programStudi) {
                 name="pesan"
                 maxlength="300"
                 placeholder="Tulis Pesan Anda"
-                required><?= bersihkan($nilaiForm["pesan"] ?? "", ENT_QUOTES, "UTF-8") ?></textarea>
+                required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
     </div>
 
     <?php if ($modeEdit && $recordDitemukan): ?>
@@ -561,6 +577,7 @@ switch ($programStudi) {
 
     <p id="formFeedback" class="form-feedback" data-form-feedback aria-live="polite"></p>
   </form>
+  <?php endif; ?>
 
   <?php if (isset($_GET["id"])): ?>
   <p><?= bersihkan($pesanEdit); ?></p>
