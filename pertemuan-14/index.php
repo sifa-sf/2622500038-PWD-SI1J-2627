@@ -187,7 +187,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
-  
+  if ($stmtUpdate) {
+    mysqli_stmt_bind_param(
+    $stmtUpdate,
+    "ssisssssi",
+    $nama,
+    $email,
+    $semesterValid,
+    $tanggal,
+    $jenisPesan,
+    $minat,
+    $prodi,
+    $pesan,
+    $idUpdate
+    );
+  }
 
 
   if (count($errors) > 0) {
