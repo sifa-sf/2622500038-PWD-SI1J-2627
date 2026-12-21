@@ -203,6 +203,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     );
   }
 
+  if (mysqli_stmt_execute($stmtUpdate)) {
+    $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+  } else {
+    $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+    $_SESSION["old_input"] = $oldInput;
+  }
+    mysqli_stmt_close($stmtUpdate);
+  }
+
+
 
   if (count($errors) > 0) {
     $_SESSION["form_errors"] = $errors;
