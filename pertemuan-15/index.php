@@ -79,7 +79,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $idUpdate = null;
 
   // P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
-  if (!in_array($aksiForm, ["tambah", "update"], true)) {
+  if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
   $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
   $_SESSION["blokir_form"] = true;
   header("Location: index.php#contact");
